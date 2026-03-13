@@ -1,0 +1,46 @@
+# aws-connector configuration
+# Copy this file to config.yaml and fill in your values.
+# config.yaml is gitignored — never commit it.
+
+# AWS region
+region: us-east-1
+
+# AMI ID — Amazon Linux 2023 (x86, us-east-1). Find yours at:
+# https://aws.amazon.com/amazon-linux-ami/  or  aws ec2 describe-images ...
+ami_id: ami-0c02fb55956c7d316
+
+# EC2 key pair name (as shown in AWS Console > EC2 > Key Pairs)
+key_name: my-key-pair
+
+# Local path to your .pem private key file
+key_path: ~/.ssh/my-key-pair.pem
+
+# SSH username for the AMI
+# Amazon Linux / RHEL → ec2-user  |  Ubuntu → ubuntu  |  Debian → admin
+ssh_user: ec2-user
+
+# Security group that allows SSH (port 22) inbound from your IP
+security_group_id: sg-xxxxxxxxxxxxxxxxx
+
+# (Optional) VPC subnet to launch into. Leave blank for default VPC.
+# subnet_id: subnet-xxxxxxxxxxxxxxxxx
+
+# Tag name applied to the instance
+instance_name: aws-connector
+
+# Size to use when no size argument is given
+default_size: small
+
+# Size → instance type mapping.
+# t3 = Intel/AMD x86   t4g = ARM Graviton2 (cheaper, ~15% less)
+# Prices below are approximate us-east-1 on-demand USD/hr.
+sizes:
+  nano:   t3.nano    # $0.0052/hr  ~$0.12/day
+  small:  t3.small   # $0.0208/hr  ~$0.50/day
+  medium: t3.medium  # $0.0416/hr  ~$1.00/day
+  large:  t3.large   # $0.0832/hr  ~$2.00/day
+  xlarge: t3.xlarge  # $0.1664/hr  ~$4.00/day
+
+# Cost control reminders:
+#   stop      → compute $0, EBS storage still billed (~$0.08/GB/month)
+#   terminate → all costs $0, instance and root EBS are DESTROYED
